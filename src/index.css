@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #C83E2B;
+    color: #F4F1EA;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Minimal hairline scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.28);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C83E2B;
+}
+
+/* Editorial full-bleed grid container */
+.full-bleed-container {
+  @apply w-full max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16;
+}
+
+/* Museum plate surfaces — crisp 1px ink hairlines, ZERO glassmorphism, ZERO neon glows */
+.studio-card,
+.glass-panel {
+  background-color: #F8F6F1;
+  border: 1px solid rgba(18, 17, 15, 0.14);
+  border-radius: 2px;
+}
+
+.dark .studio-card,
+.dark .glass-panel {
+  background-color: #141412;
+  border-color: rgba(237, 234, 226, 0.12);
+}
+
+/* Architectural 1px rules */
+.ink-rule {
+  border-color: rgba(18, 17, 15, 0.14);
+}
+.dark .ink-rule {
+  border-color: rgba(237, 234, 226, 0.12);
+}
+
+/* Editorial vermilion accent text */
+.vermilion-accent {
+  color: #C83E2B;
+}
+.dark .vermilion-accent {
+  color: #E8624A;
+}
+
+/* Subtle tactile archival paper grain */
+.paper-grain {
+  background-image: radial-gradient(rgba(18, 17, 15, 0.04) 0.75px, transparent 0.75px);
+  background-size: 24px 24px;
+}
+.dark .paper-grain {
+  background-image: radial-gradient(rgba(237, 234, 226, 0.035) 0.75px, transparent 0.75px);
+  background-size: 24px 24px;
+}
